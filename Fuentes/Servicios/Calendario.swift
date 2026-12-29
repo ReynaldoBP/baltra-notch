@@ -76,7 +76,7 @@ final class Calendario: ObservableObject {
 
     static func falta(_ e: Evento, en ahora: Date = Date()) -> String {
         let m = Int((e.inicio.timeIntervalSince(ahora) / 60).rounded(.up))
-        return m > 0 ? "\(m) min" : "Ahora"
+        return m > 0 ? "\(m) min" : tr("Ahora", "Now")
     }
 
     private static func primero(_ d: Date) -> Date { Fechas.calendario.dateInterval(of: .month, for: d)?.start ?? d }
@@ -134,7 +134,7 @@ final class Calendario: ObservableObject {
 
     private func delSistema(_ r: DateInterval) -> [Evento] {
         almacen.events(matching: almacen.predicateForEvents(withStart: r.start, end: r.end, calendars: nil)).filter { $0.status != .canceled }.map { e in
-            Evento(id: "\(e.calendarItemIdentifier)-\(e.startDate.timeIntervalSince1970)", titulo: e.title ?? "Sin título",
+            Evento(id: "\(e.calendarItemIdentifier)-\(e.startDate.timeIntervalSince1970)", titulo: e.title ?? tr("Sin título", "Untitled"),
                    inicio: e.startDate, fin: e.endDate, todoElDia: e.isAllDay, color: Color(nsColor: e.calendar?.color ?? .systemBlue),
                    avisar: e.attendees?.first(where: \.isCurrentUser)?.participantStatus != .declined)
         }

@@ -7,7 +7,7 @@ struct TiempoVista: View {
         VStack(spacing: 14) {
             HStack {
                 Segundero(tiempo: tiempo) { ahora in
-                    Text(tiempo.modo == .terminado ? "¡Tiempo!" : Temporizador.texto(tiempo.restante(en: ahora)))
+                    Text(tiempo.modo == .terminado ? tr("¡Tiempo!", "Time's up!") : Temporizador.texto(tiempo.restante(en: ahora)))
                         .font(.system(size: 46, weight: .semibold, design: .rounded)).monospacedDigit()
                         .foregroundStyle(tiempo.modo == .listo ? .white : .orange)
                 }
@@ -39,17 +39,17 @@ struct TiempoVista: View {
             switch tiempo.modo {
             case .listo:
                 Button { tiempo.elegir(minutos: Int(tiempo.duracion) / 60 - 1) } label: { Image(systemName: "minus") }
-                    .buttonStyle(Pastilla()).accessibilityLabel("Un minuto menos")
+                    .buttonStyle(Pastilla()).accessibilityLabel(tr("Un minuto menos", "One minute less"))
                 Button { tiempo.elegir(minutos: Int(tiempo.duracion) / 60 + 1) } label: { Image(systemName: "plus") }
-                    .buttonStyle(Pastilla()).accessibilityLabel("Un minuto más")
-                Button("Iniciar") { tiempo.iniciar() }.buttonStyle(Pastilla(principal: true))
+                    .buttonStyle(Pastilla()).accessibilityLabel(tr("Un minuto más", "One minute more"))
+                Button(tr("Iniciar", "Start")) { tiempo.iniciar() }.buttonStyle(Pastilla(principal: true))
             case .corriendo, .pausado:
                 Button("+1 min") { tiempo.sumarMinuto() }.buttonStyle(Pastilla())
-                Button("Cancelar") { tiempo.detener() }.buttonStyle(Pastilla())
-                Button(tiempo.pausado ? "Seguir" : "Pausar") { tiempo.alternarPausa() }.buttonStyle(Pastilla(principal: true))
+                Button(tr("Cancelar", "Cancel")) { tiempo.detener() }.buttonStyle(Pastilla())
+                Button(tiempo.pausado ? tr("Seguir", "Resume") : tr("Pausar", "Pause")) { tiempo.alternarPausa() }.buttonStyle(Pastilla(principal: true))
             case .terminado:
-                Button("Repetir") { tiempo.iniciar() }.buttonStyle(Pastilla())
-                Button("Listo") { tiempo.detener() }.buttonStyle(Pastilla(principal: true))
+                Button(tr("Repetir", "Repeat")) { tiempo.iniciar() }.buttonStyle(Pastilla())
+                Button(tr("Listo", "Done")) { tiempo.detener() }.buttonStyle(Pastilla(principal: true))
             }
         }
     }

@@ -6,11 +6,11 @@ enum InicioAutomatico {
 
     static var descripcion: String {
         switch SMAppService.mainApp.status {
-        case .enabled: "activado"
-        case .requiresApproval: "falta aprobarlo en Configuración del Sistema"
-        case .notRegistered: "desactivado"
-        case .notFound: "no encontrado"
-        @unknown default: "desconocido"
+        case .enabled: tr("activado", "on")
+        case .requiresApproval: tr("falta aprobarlo en Configuración del Sistema", "needs approval in System Settings")
+        case .notRegistered: tr("desactivado", "off")
+        case .notFound: tr("no encontrado", "not found")
+        @unknown default: tr("desconocido", "unknown")
         }
     }
 

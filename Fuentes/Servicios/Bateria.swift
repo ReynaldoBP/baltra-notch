@@ -46,9 +46,9 @@ final class Bateria: ObservableObject {
     }
 
     var detalle: String {
-        if enchufada && !cargando { return nivel >= 100 ? "Carga completa" : "Conectada" }
-        guard let minutos else { return cargando ? "Cargando" : "Con batería" }
+        if enchufada && !cargando { return nivel >= 100 ? tr("Carga completa", "Fully charged") : tr("Conectada", "Plugged in") }
+        guard let minutos else { return cargando ? tr("Cargando", "Charging") : tr("Con batería", "On battery") }
         let texto = minutos >= 60 ? "\(minutos / 60) h \(minutos % 60) min" : "\(minutos) min"
-        return cargando ? "Llena en \(texto)" : "Quedan \(texto)"
+        return cargando ? tr("Llena en \(texto)", "Full in \(texto)") : tr("Quedan \(texto)", "\(texto) left")
     }
 }

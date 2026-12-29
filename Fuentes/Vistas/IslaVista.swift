@@ -57,7 +57,7 @@ struct IslaVista: View {
         case .cancion:
             if let c = musica.cancion { cancion(c) }
         case .tiempo:
-            lados("bell.fill", "¡Tiempo!", .orange)
+            lados("bell.fill", tr("¡Tiempo!", "Time's up!"), .orange)
         }
     }
 
@@ -83,8 +83,8 @@ struct IslaVista: View {
         HStack(spacing: 12) {
             Capsule().fill(e.color).frame(width: 4, height: 36)
             VStack(alignment: .leading, spacing: 1) {
-                Text(otros > 0 ? "\(e.titulo) y \(otros) más" : e.titulo).font(.system(size: 13, weight: .semibold))
-                Text(e.inicio > Date() ? "En \(Calendario.falta(e)) · \(Fechas.texto(e.inicio, "HH:mm"))" : "Empieza ahora")
+                Text(otros > 0 ? tr("\(e.titulo) y \(otros) más", "\(e.titulo) and \(otros) more") : e.titulo).font(.system(size: 13, weight: .semibold))
+                Text(e.inicio > Date() ? tr("En", "In") + " \(Calendario.falta(e)) · \(Fechas.texto(e.inicio, "HH:mm"))" : tr("Empieza ahora", "Starting now"))
                     .font(.system(size: 12)).monospacedDigit().foregroundStyle(.white.opacity(0.65))
             }
             .lineLimit(1)

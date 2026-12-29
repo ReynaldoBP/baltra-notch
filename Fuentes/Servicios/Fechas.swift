@@ -1,8 +1,12 @@
 import Foundation
 
-/// Fechas en español de Ecuador, con la semana desde el lunes.
+/// Fechas en el idioma de la app, con la semana desde el lunes.
 enum Fechas {
-    static let idioma = Locale(identifier: "es_EC")
+    static let idioma = Locale(identifier: tr("es_EC", "en_US"))
+    static let iniciales = tr("L M M J V S D", "M T W T F S S").split(separator: " ").map(String.init)
+
+    /// «Lunes 28 de diciembre» o «Monday, December 28».
+    static func largo(_ d: Date) -> String { texto(d, tr("EEEE d 'de' MMMM", "EEEE, MMMM d")) }
 
     static let calendario: Calendar = {
         var c = Calendar(identifier: .gregorian)

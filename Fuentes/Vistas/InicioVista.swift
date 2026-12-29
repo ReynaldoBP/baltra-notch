@@ -10,12 +10,12 @@ struct InicioVista: View {
                     VStack(alignment: .leading, spacing: 0) {
                         Text(reloj.date, format: .dateTime.hour(.twoDigits(amPM: .omitted)).minute())
                             .font(.system(size: 46, weight: .semibold, design: .rounded)).monospacedDigit()
-                        Text(Fechas.texto(reloj.date, "EEEE d 'de' MMMM")).font(.system(size: 13, weight: .medium)).foregroundStyle(.white.opacity(0.65))
+                        Text(Fechas.largo(reloj.date)).font(.system(size: 13, weight: .medium)).foregroundStyle(.white.opacity(0.65))
                     }
                     Spacer()
                     HStack(spacing: 12) {
                         VStack(alignment: .trailing, spacing: 2) {
-                            Text("Batería").font(.system(size: 13, weight: .semibold))
+                            Text(tr("Batería", "Battery")).font(.system(size: 13, weight: .semibold))
                             Text(bateria.detalle).font(.system(size: 12)).foregroundStyle(.white.opacity(0.65))
                         }
                         anillo
@@ -37,13 +37,13 @@ struct InicioVista: View {
             Text("\(bateria.nivel)").font(.system(size: 15, weight: .bold, design: .rounded)).monospacedDigit()
         }
         .frame(width: 50, height: 50)
-        .accessibilityLabel("Batería \(bateria.nivel) por ciento")
+        .accessibilityLabel(tr("Batería \(bateria.nivel) por ciento", "Battery \(bateria.nivel) percent"))
     }
 
     private func semana(_ hoy: Date) -> some View {
         let cal = Fechas.calendario
         let inicio = cal.dateInterval(of: .weekOfYear, for: hoy)?.start ?? hoy
-        let letras = ["L", "M", "M", "J", "V", "S", "D"]
+        let letras = Fechas.iniciales
         return HStack(spacing: 0) {
             ForEach(0..<7, id: \.self) { i in
                 let dia = cal.date(byAdding: .day, value: i, to: inicio) ?? hoy

@@ -1,104 +1,67 @@
-# Baltra Notch 🏝️
+<div align="center">
 
-**Aterriza en tu notch.** *Your notch, now an island.*
+<img src="docs/icono.png" width="128" alt="Baltra Notch icon">
 
-Una isla dinámica para el notch de la MacBook: tu música, calendario, temporizador y archivos, a un movimiento del mouse. No necesita internet: nada sale de tu Mac.
+# Baltra Notch
 
-![Inicio](docs/imagenes/inicio.png)
+**Your notch, now an island.**
 
-## Qué puedes hacer
+A free, open-source Dynamic Island for your MacBook notch: music, calendar, timer and files, one mouse move away.
 
-- **Controlar la música** de cualquier app o página, incluido YouTube Music en el navegador: carátula, barra para adelantar y botones.
-- **Ver tu calendario** y recibir un aviso 10 minutos antes de cada evento y al empezar.
-- **Usar un temporizador** con pausa y aviso sonoro.
-- **Dejar archivos a mano** en la bandeja para arrastrarlos a otra app. Nunca los mueve ni los borra.
-- **Mirar la hora, la fecha y la batería.**
+**English** · [Español](README.es.md)
 
-| Música | Calendario |
+![Baltra Notch in action](docs/imagenes/en/demo.gif)
+
+</div>
+
+## Features
+
+- **Music from any app or web page**, including YouTube Music in your browser: artwork, seek bar and playback controls.
+- **Calendar** with a heads-up 10 minutes before each event and when it starts.
+- **Timer** with pause and sound.
+- **File tray:** drop files on the notch and drag them into another app later. It never moves or deletes them.
+- **Time, date and battery** at a glance.
+- **Private:** no internet connection, no accounts, no tracking.
+
+| Music | Calendar |
 |---|---|
-| ![Música](docs/imagenes/musica.png) | ![Calendario](docs/imagenes/calendario.png) |
+| ![Music](docs/imagenes/en/musica.png) | ![Calendar](docs/imagenes/en/calendario.png) |
 
-![Temporizador](docs/imagenes/tiempo-corriendo.png)
+Images use sample data. The app speaks English and Spanish, following your Mac's language.
 
-Las imágenes usan datos de ejemplo.
+## Requirements
 
-## ¿Funciona en mi Mac?
+A MacBook with a notch and an Apple chip (MacBook Pro 14"/16" 2021 or later, MacBook Air M2 or later), running **macOS 15 or later**. Tested so far on a MacBook Pro with macOS 27.
 
-| Equipo | ¿Funciona? |
-|---|---|
-| MacBook Pro de 14" y 16" con chip Apple (2021 en adelante) | Sí |
-| MacBook Air con notch (M2 en adelante) | Sí |
-| MacBook sin notch, iMac, Mac mini y Mac Studio | No |
-| Mac con procesador Intel | No |
-| Windows y Linux | No |
+Not compatible with Macs without a notch, Intel Macs, Windows or Linux.
 
-Necesita **macOS 15 o superior**. Hasta ahora solo se ha probado en una MacBook Pro con macOS 27.
+## Install
 
-La interfaz está en español.
+1. Download the `.dmg` from [Releases](../../releases/latest).
+2. Open it and drag **Baltra Notch** into **Applications**.
+3. Open the app. The first time, macOS will block it because it is not notarized by Apple. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
 
-## Instalación
+Move your mouse to the notch, or press `⌃⌥I`. Options and Quit are under the three dots. macOS asks for calendar access only if you want to see your events.
 
-Por ahora se compila desde el código. Hacen falta las herramientas de línea de comandos de Apple (`xcode-select --install`); no hace falta Xcode.
+## Build from source
+
+You only need Apple's Command Line Tools (`xcode-select --install`), not Xcode.
 
 ```bash
-./scripts/compilar.sh --instalar
+./scripts/compilar.sh --instalar   # test, build and install
+./scripts/probar.sh                # tests only
+./scripts/empaquetar.sh            # create the .dmg
 ```
 
-Corre las pruebas, compila, reemplaza `/Applications/Baltra Notch.app` y la abre.
+Code, comments and commits are in Spanish. Layout: `Fuentes/App` (startup and control), `Fuentes/Modelos` (data), `Fuentes/Servicios` (macOS integration), `Fuentes/Vistas` (one screen per file), `Pruebas` (tests).
 
-## Uso
+### Good to know
 
-| Acción | Cómo |
-|---|---|
-| Abrir | Pasar el mouse por el notch, o `⌃⌥I` |
-| Guardar un archivo | Arrastrarlo hasta el notch |
-| Opciones y salir | Los tres puntos de la isla abierta |
-| Apertura al encender | En los tres puntos, o `BaltraNotch --inicio si\|no\|estado` |
+- Music uses **MediaRemote**, a private macOS interface reached through `osascript`. A future macOS update could break it; the rest of the app would keep working. It also rules out the Mac App Store.
+- The app is ad-hoc signed, so macOS may ask for calendar access again after an update.
 
-En reposo muestra lo primero que haya: temporizador, evento cercano, música, o el día y la batería.
+## License
 
-## Privacidad
+[GPL-3.0](LICENSE) © 2026 ReynaldoBP
 
-No se conecta a internet. Solo guarda la preferencia «Mostrar siempre»; la bandeja se vacía al cerrar la app. El único permiso que pide es el calendario, y solo lo lee.
-
-## Desarrollo
-
-```bash
-./scripts/probar.sh
-```
-
-Corre las pruebas con clics simulados y datos inventados. No toca la música ni el calendario reales.
-
-Para guardar una imagen de cada estado de la isla y revisar cambios de diseño:
-
-```bash
-./scripts/compilar.sh && mkdir -p build/capturas && "build/Baltra Notch.app/Contents/MacOS/BaltraNotch" --captura build/capturas
-```
-
-### Estructura
-
-```
-Fuentes/
-  App/        Arranque, ventana, estado y Controlador (une todo)
-  Modelos/    Datos simples: Cancion, Evento, Bandeja, tipos
-  Servicios/  Conexión con macOS: batería, música, calendario, temporizador, atajo
-  Vistas/     Una pantalla por archivo, y los componentes comunes
-Recursos/     Info.plist y los guiones que hablan con el reproductor
-Pruebas/      Pruebas automáticas
-scripts/      Compilar, instalar y probar
-docs/         Imágenes de este README
-```
-
-Los servicios publican sus cambios, `Controlador` decide qué hacer y las vistas solo dibujan.
-
-### Para tener en cuenta
-
-- **Sin Xcode no existe `@State`.** El estado de las vistas vive en `Estado` o en el servicio que corresponda.
-- **La música usa MediaRemote**, que no es una interfaz pública. Apple solo responde a sus propios programas, por eso se consulta con `osascript` (`escuchar.js` y `ordenar.js`). Una actualización de macOS podría cerrarla; el resto seguiría funcionando. También impide publicarla en la App Store.
-- **`ordenar.js` espera medio segundo antes de terminar.** Si sale enseguida, la orden se pierde.
-- **`Puente.framework` no tiene código:** solo describe a `osascript` la función que entrega la carátula.
-- **La firma es temporal.** macOS puede volver a pedir el permiso del calendario después de cada compilación.
-
----
-
-Baltra Notch es un proyecto independiente, sin relación con Apple. *Dynamic Island* y *MacBook* son marcas de Apple Inc.
+Baltra Notch is an independent project, not affiliated with Apple. *Dynamic Island* and *MacBook* are trademarks of Apple Inc.

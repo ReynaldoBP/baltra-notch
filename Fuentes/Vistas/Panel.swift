@@ -18,16 +18,16 @@ struct Panel: View {
                 ForEach(Pestana.derecha, id: \.self) { boton($0) }
                 if !Estado.enCaptura {
                     Menu {
-                        Toggle("Mostrar siempre", isOn: $estado.siempre)
-                        Toggle("Abrir al encender la Mac", isOn: Binding(get: { InicioAutomatico.activo }, set: { InicioAutomatico.cambiar($0); estado.objectWillChange.send() }))
-                        Text("Abrir o cerrar: ⌃⌥I")
+                        Toggle(tr("Mostrar siempre", "Always show"), isOn: $estado.siempre)
+                        Toggle(tr("Abrir al encender la Mac", "Open at login"), isOn: Binding(get: { InicioAutomatico.activo }, set: { InicioAutomatico.cambiar($0); estado.objectWillChange.send() }))
+                        Text(tr("Abrir o cerrar: ⌃⌥I", "Open or close: ⌃⌥I"))
                         Divider()
-                        Button("Salir de Baltra Notch") { NSApp.terminate(nil) }
+                        Button(tr("Salir de Baltra Notch", "Quit Baltra Notch")) { NSApp.terminate(nil) }
                     } label: {
                         Image(systemName: "ellipsis").frame(width: 28, height: 24).contentShape(Rectangle())
                     }
                     .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
-                    .accessibilityLabel("Opciones")
+                    .accessibilityLabel(tr("Opciones", "Options"))
                 }
             }
             .font(.system(size: 12, weight: .semibold))

@@ -17,5 +17,5 @@ enum Pestana: CaseIterable {
     static let izquierda: [Pestana] = [.inicio, .musica, .tiempo]
     static let derecha: [Pestana] = [.calendario, .bandeja]
     var icono: String { switch self { case .inicio: "house.fill"; case .musica: "music.note"; case .tiempo: "timer"; case .calendario: "calendar"; case .bandeja: "tray.fill" } }
-    var nombre: String { switch self { case .inicio: "Inicio"; case .musica: "Música"; case .tiempo: "Temporizador"; case .calendario: "Calendario"; case .bandeja: "Bandeja" } }
+    var nombre: String { switch self { case .inicio: tr("Inicio", "Home"); case .musica: tr("Música", "Music"); case .tiempo: tr("Temporizador", "Timer"); case .calendario: tr("Calendario", "Calendar"); case .bandeja: tr("Bandeja", "Tray") } }
 }

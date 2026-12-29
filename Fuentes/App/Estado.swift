@@ -24,6 +24,8 @@ final class Estado: ObservableObject {
     var arrastrando = false
     /// Solo para las imágenes de desarrollo, que no saben dibujar controles nativos.
     static var enCaptura = false
+    /// Solo para el GIF: fuerza un tamaño intermedio mientras la isla crece o se encoge.
+    var tamanoForzado: CGSize?
 
     static let ventana = CGSize(width: 600, height: 260)
 
@@ -39,6 +41,11 @@ final class Estado: ObservableObject {
     }
 
     var tamano: CGSize {
+        if let tamanoForzado { return tamanoForzado }
+        return tamanoNormal
+    }
+
+    private var tamanoNormal: CGSize {
         switch fase {
         case .reposo: return CGSize(width: notch.width + anchoReposo, height: notch.height)
         case .aviso where aviso.alto: return CGSize(width: notch.width + 130, height: notch.height + 58)

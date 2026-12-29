@@ -13,7 +13,7 @@ struct BandejaVista: View {
                     .strokeBorder(recibiendo ? Color.orange : .white.opacity(0.2), style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
                     .background(RoundedRectangle(cornerRadius: 16).fill(.white.opacity(recibiendo ? 0.12 : 0.04)))
                 if bandeja.archivos.isEmpty {
-                    Label(recibiendo ? "Suéltalo aquí" : "Arrastra archivos hasta el notch", systemImage: "tray.and.arrow.down")
+                    Label(recibiendo ? tr("Suéltalo aquí", "Drop it here") : tr("Arrastra archivos hasta el notch", "Drag files to the notch"), systemImage: "tray.and.arrow.down")
                         .font(.system(size: 13, weight: .medium)).foregroundStyle(.white.opacity(0.6))
                 } else if Estado.enCaptura {
                     fila
@@ -23,11 +23,11 @@ struct BandejaVista: View {
             }
             if !bandeja.archivos.isEmpty {
                 HStack {
-                    Text(bandeja.archivos.count == 1 ? "1 archivo" : "\(bandeja.archivos.count) archivos")
+                    Text(bandeja.archivos.count == 1 ? tr("1 archivo", "1 file") : tr("\(bandeja.archivos.count) archivos", "\(bandeja.archivos.count) files"))
                         .font(.system(size: 12)).foregroundStyle(.white.opacity(0.6))
                     Spacer()
-                    Button("Vaciar") { bandeja.vaciar() }.buttonStyle(Pastilla())
-                        .help("Los quita de la bandeja; los archivos no se borran")
+                    Button(tr("Vaciar", "Clear")) { bandeja.vaciar() }.buttonStyle(Pastilla())
+                        .help(tr("Los quita de la bandeja; los archivos no se borran", "Removes them from the tray; files are not deleted"))
                 }
             }
         }
@@ -59,7 +59,7 @@ struct Ficha: View {
                     Image(systemName: "xmark.circle.fill").font(.system(size: 15)).symbolRenderingMode(.palette)
                         .foregroundStyle(.black, .white)
                 }
-                .buttonStyle(.plain).padding(2).accessibilityLabel("Quitar de la bandeja")
+                .buttonStyle(.plain).padding(2).accessibilityLabel(tr("Quitar de la bandeja", "Remove from tray"))
             }
         }
         .onHover { if $0 { estado.senalado = url } else if encima { estado.senalado = nil } }

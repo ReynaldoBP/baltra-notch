@@ -15,9 +15,9 @@ struct MusicaVista: View {
                     avance(c)
                     Spacer(minLength: 4)
                     HStack(spacing: 26) {
-                        if c.tieneAnterior { control("backward.fill", 17, "Anterior") { musica.anterior() } }
-                        control(musica.sonando ? "pause.fill" : "play.fill", 24, musica.sonando ? "Pausar" : "Reproducir") { musica.alternar() }
-                        if c.tieneSiguiente { control("forward.fill", 17, "Siguiente") { musica.siguiente() } }
+                        if c.tieneAnterior { control("backward.fill", 17, tr("Anterior", "Previous")) { musica.anterior() } }
+                        control(musica.sonando ? "pause.fill" : "play.fill", 24, musica.sonando ? tr("Pausar", "Pause") : tr("Reproducir", "Play")) { musica.alternar() }
+                        if c.tieneSiguiente { control("forward.fill", 17, tr("Siguiente", "Next")) { musica.siguiente() } }
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -25,8 +25,8 @@ struct MusicaVista: View {
             }
         } else {
             VStack(spacing: 6) {
-                Text("No hay nada sonando").font(.system(size: 13, weight: .semibold))
-                Text("Pon algo en YouTube Music, Música, Spotify…").font(.system(size: 12)).foregroundStyle(.white.opacity(0.6))
+                Text(tr("No hay nada sonando", "Nothing playing")).font(.system(size: 13, weight: .semibold))
+                Text(tr("Pon algo en YouTube Music, Música, Spotify…", "Play something on YouTube Music, Music, Spotify…")).font(.system(size: 12)).foregroundStyle(.white.opacity(0.6))
             }
         }
     }

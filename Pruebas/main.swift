@@ -5,6 +5,7 @@ var fallos = 0, total = 0
 func ver(_ n: String, _ ok: Bool) { total += 1; if !ok { fallos += 1 }; print(ok ? "OK  " : "MAL ", n) }
 func esperar(_ s: Double) { RunLoop.main.run(until: Date() + s) }
 
+Idioma.ingles = false // los clics se calculan con los textos en español
 NSApplication.shared.setActivationPolicy(.accessory)
 let cal = Fechas.calendario, hoy = cal.startOfDay(for: Date())
 var ordenes: [Musica.Orden] = [], eventos: [Evento] = []
