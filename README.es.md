@@ -38,8 +38,26 @@ No funciona en Mac sin notch, Mac con Intel, Windows ni Linux.
 ## Instalación
 
 1. Descarga el `.dmg` desde [Releases](../../releases/latest).
+
+   <img src="docs/imagenes/es/paso-1.png" width="420" alt="Paso 1">
+
 2. Ábrelo y arrastra **Baltra Notch** a **Aplicaciones**.
-3. Abre la app. La primera vez macOS la bloqueará porque Apple no la ha verificado. Ve a **Ajustes del Sistema → Privacidad y seguridad**, baja y pulsa **Abrir igualmente**.
+
+   <img src="docs/imagenes/es/paso-2.png" width="420" alt="Paso 2">
+
+3. Abre la app desde **Aplicaciones**. macOS dirá *No se abrió «Baltra Notch»* porque Apple no la ha verificado. Pulsa **Listo** (no *Mover al basurero*).
+
+   <img src="docs/imagenes/es/paso-3.png" width="420" alt="Paso 3">
+
+4. Ve a **Ajustes del Sistema → Privacidad y seguridad** y baja hasta **Seguridad**.
+5. Junto al mensaje sobre Baltra Notch, pulsa **Abrir de todos modos** y confirma con Touch ID o tu contraseña. Si sale otra ventana, vuelve a confirmar.
+
+   <img src="docs/imagenes/es/paso-4.png" width="640" alt="Paso 4">
+
+   **Este es el paso más importante:** sin él, la app no abre.
+
+
+Solo se hace la primera vez. Las imágenes son ilustraciones; en tu Mac pueden verse un poco distintas.
 
 Pasa el mouse por el notch o pulsa `⌃⌥I`. Las opciones y Salir están en los tres puntos. El permiso del calendario solo se pide si quieres ver tus eventos.
 

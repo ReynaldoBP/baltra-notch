@@ -38,8 +38,26 @@ Not compatible with Macs without a notch, Intel Macs, Windows or Linux.
 ## Install
 
 1. Download the `.dmg` from [Releases](../../releases/latest).
+
+   <img src="docs/imagenes/en/paso-1.png" width="420" alt="Step 1">
+
 2. Open it and drag **Baltra Notch** into **Applications**.
-3. Open the app. The first time, macOS will block it because it is not notarized by Apple. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+
+   <img src="docs/imagenes/en/paso-2.png" width="420" alt="Step 2">
+
+3. Open the app from **Applications**. macOS will say *"Baltra Notch" Not Opened* because Apple has not verified it. Click **Done** (not *Move to Trash*).
+
+   <img src="docs/imagenes/en/paso-3.png" width="420" alt="Step 3">
+
+4. Go to **System Settings → Privacy & Security** and scroll down to **Security**.
+5. Next to the message about Baltra Notch, click **Open Anyway** and confirm with Touch ID or your password. If another dialog appears, click **Open Anyway** again.
+
+   <img src="docs/imagenes/en/paso-4.png" width="640" alt="Step 4">
+
+   **This is the most important step:** the app will not open without it.
+
+
+You only do this the first time. The images are illustrations; your Mac may look slightly different.
 
 Move your mouse to the notch, or press `⌃⌥I`. Options and Quit are under the three dots. macOS asks for calendar access only if you want to see your events.
 
