@@ -1,0 +1,3 @@
+<?xml version='1.0'?><!DOCTYPE signatures SYSTEM "file://localhost/System/Library/DTDs/BridgeSupport.dtd"><signatures version='1.0'>
+<function name='MRMediaRemoteRequestNowPlayingPlaybackQueueForPlayer'><arg type='@' type64='@'/><arg type='@' type64='@'/><arg type='@' type64='@'/><arg function_pointer='true' type='@?' type64='@?'><arg type='@' type64='@'/><arg type='@' type64='@'/><retval type='v' type64='v'/></arg></function>
+</signatures>
