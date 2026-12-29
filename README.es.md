@@ -10,7 +10,7 @@ Una isla dinámica gratis y de código abierto para el notch de tu MacBook: mús
 
 [English](README.md) · **Español**
 
-![Baltra Notch en acción](docs/imagenes/es/demo.gif)
+https://github.com/user-attachments/assets/f6fbf129-c1a7-4190-877a-37c8cf2c700c
 
 </div>
 
@@ -26,6 +26,8 @@ Una isla dinámica gratis y de código abierto para el notch de tu MacBook: mús
 | Música | Calendario |
 |---|---|
 | ![Música](docs/imagenes/es/musica.png) | ![Calendario](docs/imagenes/es/calendario.png) |
+
+![Baltra Notch en acción](docs/imagenes/es/demo.gif)
 
 Las imágenes usan datos de ejemplo. La app está en español e inglés, según el idioma de tu Mac.
 

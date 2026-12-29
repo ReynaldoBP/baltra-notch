@@ -10,7 +10,7 @@ A free, open-source Dynamic Island for your MacBook notch: music, calendar, time
 
 **English** · [Español](README.es.md)
 
-![Baltra Notch in action](docs/imagenes/en/demo.gif)
+https://github.com/user-attachments/assets/c27d4f17-6d46-452a-aeb4-a1eaf0386968
 
 </div>
 
@@ -26,6 +26,8 @@ A free, open-source Dynamic Island for your MacBook notch: music, calendar, time
 | Music | Calendar |
 |---|---|
 | ![Music](docs/imagenes/en/musica.png) | ![Calendar](docs/imagenes/en/calendario.png) |
+
+![Baltra Notch in action](docs/imagenes/en/demo.gif)
 
 Images use sample data. The app speaks English and Spanish, following your Mac's language.
 
